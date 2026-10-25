@@ -1,28 +1,11 @@
 import { useState } from "react";
+import { navLinks } from "./navbarData";
 
-type NavbarProps = {
-  toggleTheme: () => void;
-};
-const navLinks = [
-  {
-    label: "About",
-    href: "#about",
-  },
-  {
-    label: "Projects",
-    href: "#projects",
-  },
-  {
-    label: "Contact",
-    href: "#contact",
-  },
+import { NavbarDesktop } from "./NavbarDesktop";
 
-  {
-    label: "Resume",
-    href: "#resume",
-  },
-];
-export const Navbar = ({ toggleTheme }: NavbarProps) => {
+
+
+export const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   return (
 
@@ -50,7 +33,7 @@ export const Navbar = ({ toggleTheme }: NavbarProps) => {
 
         <div className="logo">
 
-          <a href="#">
+          <a href="https://ccldev.com" target="_blank" rel="noopener noreferrer">
 
             <img
               src="/img/ccl-logo-desktop.webp"
@@ -62,69 +45,24 @@ export const Navbar = ({ toggleTheme }: NavbarProps) => {
 
         </div>
 
-        <nav
-          className="
-          md:flex
-          items-center
-          gap-7
-          hidden
-          
-          "
-        >
-
-          {navLinks.map((link) => (
-
-            <a
-              key={link.label}
-              href={link.href}
-              className="
-      text-sm
-      font-medium
-      text-text-secondary
-      transition
-      duration-300
-      hover:text-primary
-      "
-            >
-              {link.label}
-            </a>
-
-          ))}
-
-          <button
-            onClick={toggleTheme}
-            className="
-            rounded-xl
-            border
-            border-white/10
-            bg-card
-            px-4
-            py-3
-            font-semibold
-            text-text-primary
-            transition
-            duration-300
-            hover:-translate-y-1
-            hover:scale-105
-            "
-          >
-            🌙 / ☀️
-          </button>
-
-        </nav>
+       <NavbarDesktop 
+       toggleTheme = {() => {
+        const html = document.documentElement;    
+       } }
+        /> 
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           className="
-  flex
-  md:hidden
-  items-center
-  justify-center
-  rounded-xl
-  border
-  border-white/10
-  bg-card
-  p-3
-  "
+                          flex
+                          md:hidden
+                          items-center
+                          justify-center
+                          rounded-xl
+                          border
+                          border-white/10
+                          bg-card
+                          p-3
+                          "
         >
           ☰
         </button>

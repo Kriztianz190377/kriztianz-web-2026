@@ -1,3 +1,8 @@
+
+
+export type NavbarProps = {
+  toggleTheme: () => void;
+};
 export type ProjectCardProps = {
     title: string;
     subtitle: string;
