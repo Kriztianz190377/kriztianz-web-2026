@@ -32,5 +32,5 @@ jobs:
           password: ${{ secrets.SSH_PASSWORD }}
           port: 65002
           source: "dist/*"
-          target: "/home/u890365734/domains/ccldev.com/public_html/"
+          target: "/home/u890365734/domains/ccldev.com/public_html/ccldev/"
           strip_components: 1
