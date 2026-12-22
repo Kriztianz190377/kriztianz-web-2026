@@ -4,8 +4,11 @@ import { navLinks } from "./navbarData";
 import { NavbarDesktop } from "./NavbarDesktop";
 
 
+interface NavbarProps {
+  toggleTheme: () => void;
+}
 
-export const Navbar = () => {
+export const Navbar = ({ toggleTheme }: NavbarProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   return (
 
@@ -46,10 +49,8 @@ export const Navbar = () => {
         </div>
 
        <NavbarDesktop 
-       toggleTheme = {() => {
-        const html = document.documentElement;    
-       } }
-        /> 
+       toggleTheme = {toggleTheme}
+      />
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           className="
